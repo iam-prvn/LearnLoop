@@ -1,0 +1,1432 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>LearnLoop – Learn. Build. Get Hired.</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cursor"></div>
+<div id="cursor-ring"></div>
+
+<!-- TOAST -->
+<div id="toast"></div>
+
+<!-- VIDEO MODAL -->
+<div id="video-modal">
+  <div class="video-modal-inner">
+    <div class="video-modal-header">
+      <div class="video-modal-title">
+        <span style="color:var(--accent)">▶</span>
+        <span id="vm-course-title">Course Title</span>
+      </div>
+      <button class="video-modal-close" onclick="closeVideoModal()">✕</button>
+    </div>
+    <div class="video-screen" id="vm-screen" style="background:#000;cursor:pointer" onclick="toggleVideoPlay()">
+      <video id="vm-video" src="assets/demo.mp4"
+        style="position:absolute;inset:0;width:100%;height:100%;object-fit:contain;z-index:1"
+        preload="metadata">
+      </video>
+      <div class="video-screen-bg" id="vm-screen-bg"></div>
+      <div class="video-play-icon" id="vm-play-btn" style="z-index:3;pointer-events:none">▶</div>
+      <div class="video-screen-label" id="vm-screen-label" style="z-index:3;pointer-events:none">Click play to start the demo</div>
+    </div>
+    <div class="video-controls">
+      <button class="video-ctrl-btn" onclick="prevVideo()" title="Previous">⏮</button>
+      <button class="video-ctrl-btn" onclick="toggleVideoPlay()" id="vm-play-ctrl">▶</button>
+      <button class="video-ctrl-btn" onclick="nextVideo()" title="Next">⏭</button>
+      <div class="video-progress-wrap">
+        <div class="video-progress" onclick="seekVideo(event)">
+          <div class="video-progress-fill" id="vm-progress" style="width:0%"></div>
+        </div>
+      </div>
+      <span class="video-time" id="vm-time">0:00 / 0:00</span>
+      <button class="video-ctrl-btn" title="Mute" onclick="toggleMute()" id="vm-mute-btn">🔊</button>
+      <button class="video-ctrl-btn" title="Fullscreen" onclick="enterFullscreen()">⛶</button>
+    </div>
+    <div class="video-list">
+      <div class="video-list-title">📹 Demo Videos (5)</div>
+      <div id="vm-video-list"></div>
+    </div>
+  </div>
+</div>
+
+<!-- MOBILE MENU -->
+<div id="mobile-menu">
+  <button class="nav-link" onclick="goto('home');closeMobile()">Home</button>
+  <button class="nav-link" onclick="goto('courses');closeMobile()">Courses</button>
+  <button class="nav-link" onclick="goto('features');closeMobile()">Features</button>
+  <button class="nav-link" onclick="goto('jobs');closeMobile()">Jobs</button>
+  <button class="nav-link" onclick="goto('about');closeMobile()">About</button>
+  <button class="nav-link" onclick="goto('contact');closeMobile()">Contact</button>
+  <button class="nav-cta" onclick="goto('signup');closeMobile()">Sign Up</button>
+</div>
+
+<!-- Nav -->
+<nav id="main-nav">
+  <div class="nav-logo" onclick="goto('home')">
+    <span style="color:var(--accent)">{</span>LearnLoop<span>}</span>
+  </div>
+  <div class="nav-links">
+    <button class="nav-link active" onclick="goto('home')" data-page="home">Home</button>
+    <button class="nav-link" onclick="goto('courses')" data-page="courses">Courses</button>
+    <button class="nav-link" onclick="goto('features')" data-page="features">Features</button>
+    <button class="nav-link" onclick="goto('jobs')" data-page="jobs">Jobs</button>
+    <button class="nav-link" onclick="goto('about')" data-page="about">About</button>
+    <button class="nav-link" onclick="goto('contact')" data-page="contact">Contact</button>
+  </div>
+  <div style="display:flex;gap:.5rem;align-items:center">
+    <button class="btn-secondary" style="padding:.45rem 1rem;font-size:.72rem" onclick="goto('signin')">Sign In</button>
+    <button class="nav-cta" onclick="goto('signup')">Get Started</button>
+    <div class="hamburger" onclick="document.getElementById('mobile-menu').classList.toggle('open')">
+      <span></span><span></span><span></span>
+    </div>
+  </div>
+</nav>
+
+<!-- PAGE: HOME -->
+<div class="page active" id="page-home">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid-bg"></div>
+    <div class="hero-orb hero-orb-1"></div>
+    <div class="hero-orb hero-orb-2"></div>
+    <div class="hero-orb hero-orb-3"></div>
+    <div class="hero-inner">
+      <div>
+        <div class="hero-badge">🚀 Next-gen learning platform is live</div>
+        <h1 class="hero-title">
+          <span class="line1">Master Code.</span>
+          <span class="line2 glitch" data-text="Build Careers.">Build Careers.</span>
+          <span class="line3">Get Hired.</span>
+        </h1>
+        <p class="hero-sub">Interactive courses, live whiteboard collaboration, online compiler, AI assessments, and direct job referrals — everything you need to go from learner to employed developer.</p>
+        <div class="hero-btns">
+          <button class="btn-primary" onclick="goto('courses')">🎯 Explore Courses</button>
+          <button class="btn-secondary" onclick="goto('features')">▶ See Features</button>
+        </div>
+        <div class="hero-stats">
+          <div class="hero-stat"><div class="hero-stat-num">48K+</div><div class="hero-stat-label">Students</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">120+</div><div class="hero-stat-label">Courses</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">94%</div><div class="hero-stat-label">Hire Rate</div></div>
+          <div class="hero-stat"><div class="hero-stat-num">350+</div><div class="hero-stat-label">Partners</div></div>
+        </div>
+      </div>
+      <div class="hero-terminal">
+        <div class="terminal-header">
+          <div class="terminal-dots"><span></span><span></span><span></span></div>
+          <div class="terminal-title">main.py — LearnLoop IDE</div>
+        </div>
+        <div class="terminal-body" id="terminal-demo">
+          <span class="t-line"><span class="t-comment"># LearnLoop — Your first program</span></span>
+          <span class="t-line"></span>
+          <span class="t-line"><span class="t-keyword">def </span><span class="t-func">greet_developer</span><span class="t-op">(</span><span class="t-var">name</span><span class="t-op">, </span><span class="t-var">lang</span><span class="t-op">):</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-var">skills</span> <span class="t-op">=</span> <span class="t-op">[</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"problem-solving"</span><span class="t-op">,</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"clean code"</span><span class="t-op">,</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-str">"collaboration"</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-op">]</span></span>
+          <span class="t-line">&nbsp;&nbsp;&nbsp;&nbsp;<span class="t-keyword">return</span> <span class="t-func">f</span><span class="t-str">"🚀 {name} is mastering {lang}!"</span></span>
+          <span class="t-line"></span>
+          <span class="t-line"><span class="t-func">print</span><span class="t-op">(</span><span class="t-func">greet_developer</span><span class="t-op">(</span><span class="t-str">"You"</span><span class="t-op">, </span><span class="t-str">"Python"</span><span class="t-op">))</span></span>
+          <span class="t-line"><span class="cursor-blink"></span></span>
+          <div class="terminal-output">
+            <span class="t-line"><span class="t-comment">$ python main.py</span></span>
+            <span class="t-line t-output">🚀 You are mastering Python!</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED COURSES -->
+  <section class="section" style="background:var(--bg2);border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="section-label">Featured</div>
+      <h2 class="section-title">Top-Rated <span class="grad-text">Courses</span></h2>
+      <p class="section-sub">Project-based courses built by engineers from top tech companies. Learn by building real-world projects.</p>
+      <div class="cards-grid" id="featured-courses"></div>
+      <div style="text-align:center;margin-top:2.5rem">
+        <button class="btn-primary" onclick="goto('courses')">View All Courses →</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY LEARNLOOP -->
+  <section class="section">
+    <div class="section-inner">
+      <div class="section-label">Why Us</div>
+      <h2 class="section-title">Everything You Need to <span class="grad-text">Succeed</span></h2>
+      <p class="section-sub">We've built the complete developer journey — from zero to hired.</p>
+      <div class="cards-grid">
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(0,212,255,.1)">🖥️</div>
+          <div class="card-title">Online Compiler</div>
+          <div class="card-desc">Write, run and debug code in 15+ languages directly in the browser. No setup required — just code.</div>
+          <span class="card-tag badge badge-cyan">Browser IDE</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(124,58,237,.1)">🎨</div>
+          <div class="card-title">Live Whiteboard</div>
+          <div class="card-desc">Collaborate in real-time on a shared digital canvas — sketch algorithms, diagrams, and system designs.</div>
+          <span class="card-tag badge badge-purple">Live Collab</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(16,185,129,.1)">💼</div>
+          <div class="card-title">Job Referrals</div>
+          <div class="card-desc">Direct referrals to 350+ partner companies. Get noticed by recruiters the moment you finish your course.</div>
+          <span class="card-tag badge badge-green">Hiring Network</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(245,158,11,.1)">📊</div>
+          <div class="card-title">Smart Assessments</div>
+          <div class="card-desc">Adaptive quizzes and coding challenges that evolve based on your performance. Track your growth with data.</div>
+          <span class="card-tag badge badge-orange">AI-Powered</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(0,212,255,.1)">🏆</div>
+          <div class="card-title">Certificates</div>
+          <div class="card-desc">Earn industry-recognized certificates upon course completion. Share directly to your LinkedIn profile.</div>
+          <span class="card-tag badge badge-cyan">Verified</span>
+        </div>
+        <div class="card reveal">
+          <div class="card-icon" style="background:rgba(239,68,68,.1)">👥</div>
+          <div class="card-title">Mentor Network</div>
+          <div class="card-desc">Get 1-on-1 mentorship from senior engineers. Weekly office hours, code reviews, and career guidance.</div>
+          <span class="card-tag" style="background:rgba(239,68,68,.1);border:1px solid rgba(239,68,68,.25);color:#f87171;font-family:var(--font-mono);font-size:.65rem;padding:.2rem .6rem;border-radius:50px">1-on-1</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section class="section" style="background:var(--bg2);border-top:1px solid var(--border)">
+    <div class="section-inner">
+      <div class="section-label">Success Stories</div>
+      <h2 class="section-title">Students Who <span class="grad-text">Got Hired</span></h2>
+      <div class="testimonial-grid">
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"LearnLoop's Python track and job referral program landed me a backend role at a Series B startup — 3 months after starting from zero."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar">S</div>
+            <div><div class="author-name">Samson</div><div class="author-role">Backend Dev @ Strapi Labs</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"The live whiteboard sessions were a game-changer for system design prep. I aced every technical interview at Google."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#f59e0b,#ef4444)">J</div>
+            <div><div class="author-name">Jenny</div><div class="author-role">SWE @ Google</div></div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="stars">★★★★★</div>
+          <p class="testimonial-text">"I'd tried 4 other platforms before LearnLoop. The compiler integration inside lessons was exactly what I needed to actually learn."</p>
+          <div class="testimonial-author">
+            <div class="author-avatar" style="background:linear-gradient(135deg,#10b981,#0d9466)">A</div>
+            <div><div class="author-name">Aarif</div><div class="author-role">Full Stack Dev @ Shopify</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</div>
+
+<!--PAGE: COURSES -->
+<div class="page" id="page-courses">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-inner">
+      <div class="section-label">All Courses</div>
+      <h2 class="section-title">Choose Your <span class="grad-text">Learning Path</span></h2>
+      <div class="tabs" id="course-tabs">
+        <button class="tab active" onclick="filterCourses('all',this)">All</button>
+        <button class="tab" onclick="filterCourses('html',this)">HTML</button>
+        <button class="tab" onclick="filterCourses('css',this)">CSS</button>
+        <button class="tab" onclick="filterCourses('javascript',this)">JavaScript</button>
+        <button class="tab" onclick="filterCourses('java',this)">Java</button>
+        <button class="tab" onclick="filterCourses('springboot',this)">Spring Boot</button>
+        <button class="tab" onclick="filterCourses('python',this)">Python</button>
+        <button class="tab" onclick="filterCourses('cpp',this)">C++</button>
+      </div>
+      <div class="cards-grid" id="all-courses-grid" style="grid-template-columns:repeat(auto-fill,minmax(280px,1fr))"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: FEATURES (Compiler + Whiteboard + Assessment) -->
+<div class="page" id="page-features">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-inner">
+      <div class="section-label">Interactive Tools</div>
+      <h2 class="section-title">Learn by <span class="grad-text">Doing</span></h2>
+      <div class="tabs">
+        <button class="tab active" onclick="showFeatureTab('compiler',this)">💻 Compiler</button>
+        <button class="tab" onclick="showFeatureTab('whiteboard',this)">🎨 Whiteboard</button>
+        <button class="tab" onclick="showFeatureTab('assessment',this)">📊 Assessment</button>
+      </div>
+
+      <!-- COMPILER TAB -->
+      <div class="tab-content active" id="tab-compiler">
+        <div class="compiler-wrap">
+          <div class="compiler-toolbar">
+            <div style="display:flex;align-items:center;gap:.75rem">
+              <select class="lang-select" id="lang-select" onchange="changeLang()">
+                <option value="python">🐍 Python</option>
+                <option value="javascript">⚡ JavaScript</option>
+                <option value="cpp">⚙️ C++</option>
+                <option value="java">☕ Java</option>
+                <option value="rust">🦀 Rust</option>
+                <option value="go">🐹 Go</option>
+              </select>
+              <span class="badge badge-green">● Live</span>
+            </div>
+            <div style="display:flex;gap:.5rem;align-items:center">
+              <button class="wb-tool" onclick="clearCode()" title="Clear">🗑️</button>
+              <button class="wb-tool" onclick="resetCode()" title="Reset">↩️</button>
+              <button class="run-btn" onclick="runCode()">▶ Run Code</button>
+            </div>
+          </div>
+          <div class="compiler-body">
+            <div style="display:flex;flex-direction:column;border-right:1px solid var(--border)">
+              <textarea class="code-area" id="code-editor" spellcheck="false" style="flex:1;border-right:none;border-bottom:1px solid var(--border)"></textarea>
+              <div style="padding:.5rem .75rem;background:var(--surface);border-bottom:1px solid var(--border)">
+                <div style="font-family:var(--font-mono);font-size:.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:.08em;margin-bottom:.3rem">stdin (user input)</div>
+                <textarea id="code-stdin" placeholder="Enter program input here (one value per line)…" spellcheck="false"
+                  style="width:100%;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text2);font-family:var(--font-mono);font-size:.78rem;padding:.5rem .7rem;resize:none;height:62px;outline:none;line-height:1.5"></textarea>
+              </div>
+            </div>
+            <div class="output-area" id="code-output">// Output will appear here...\n</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- WHITEBOARD TAB -->
+      <div class="tab-content" id="tab-whiteboard">
+        <div class="whiteboard-wrap">
+          <div class="wb-toolbar">
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap;align-items:center">
+              <button class="wb-tool active" id="tool-pen" onclick="setTool('pen')" title="Pen">✏️</button>
+              <button class="wb-tool" id="tool-line" onclick="setTool('line')" title="Line">╱</button>
+              <button class="wb-tool" id="tool-rect" onclick="setTool('rect')" title="Rectangle">▭</button>
+              <button class="wb-tool" id="tool-circle" onclick="setTool('circle')" title="Circle">○</button>
+              <button class="wb-tool" id="tool-eraser" onclick="setTool('eraser')" title="Eraser">⌫</button>
+              <button class="wb-tool" id="tool-text" onclick="setTool('text')" title="Text">T</button>
+              <div style="width:1px;height:24px;background:var(--border)"></div>
+              <div class="color-swatch active" style="background:#00d4ff" onclick="setColor('#00d4ff',this)"></div>
+              <div class="color-swatch" style="background:#7c3aed" onclick="setColor('#7c3aed',this)"></div>
+              <div class="color-swatch" style="background:#10b981" onclick="setColor('#10b981',this)"></div>
+              <div class="color-swatch" style="background:#f59e0b" onclick="setColor('#f59e0b',this)"></div>
+              <div class="color-swatch" style="background:#ef4444" onclick="setColor('#ef4444',this)"></div>
+              <div class="color-swatch" style="background:#f0f4ff" onclick="setColor('#f0f4ff',this)"></div>
+              <div style="width:1px;height:24px;background:var(--border)"></div>
+              <input type="range" id="brush-size" min="1" max="20" value="4" style="width:80px;accent-color:var(--accent)">
+              <span style="font-family:var(--font-mono);font-size:.72rem;color:var(--text2)" id="brush-label">4px</span>
+            </div>
+            <div style="display:flex;gap:.5rem">
+              <button class="wb-tool" onclick="undoWB()" title="Undo">↩</button>
+              <button class="wb-tool" onclick="clearWB()" title="Clear">🗑️</button>
+              <button class="wb-tool" onclick="saveWB()" title="Save">💾</button>
+            </div>
+          </div>
+          <canvas id="wb" height="500"></canvas>
+        </div>
+      </div>
+
+      <!-- ASSESSMENT TAB -->
+      <div class="tab-content" id="tab-assessment">
+        <div class="quiz-wrap">
+          <!-- Language selector for assessment -->
+          <div style="margin-bottom:1.25rem">
+            <div style="font-family:var(--font-mono);font-size:.68rem;color:var(--accent);text-transform:uppercase;letter-spacing:.1em;margin-bottom:.6rem">// Select Language</div>
+            <div style="display:flex;gap:.5rem;flex-wrap:wrap" id="quiz-lang-tabs">
+              <button class="tab active" style="font-size:.68rem;padding:.35rem .9rem" onclick="switchQuizLang('html',this)">🌐 HTML</button>
+              <button class="tab" style="font-size:.68rem;padding:.35rem .9rem" onclick="switchQuizLang('css',this)">🎨 CSS</button>
+              <button class="tab" style="font-size:.68rem;padding:.35rem .9rem" onclick="switchQuizLang('js',this)">⚡ JavaScript</button>
+              <button class="tab" style="font-size:.68rem;padding:.35rem .9rem" onclick="switchQuizLang('java',this)">☕ Java</button>
+              <button class="tab" style="font-size:.68rem;padding:.35rem .9rem" onclick="switchQuizLang('python',this)">🐍 Python</button>
+            </div>
+          </div>
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem">
+            <div>
+              <h3 style="font-size:1.05rem;font-weight:700" id="quiz-lang-title">HTML Fundamentals Quiz</h3>
+              <p style="font-size:.78rem;color:var(--text2);font-family:var(--font-mono)">Question <span id="q-num">1</span> of 5</p>
+            </div>
+            <div style="display:flex;align-items:center;gap:.75rem">
+              <div id="quiz-score-display" style="font-family:var(--font-ui);font-size:.82rem;color:var(--accent)">Score: 0/5</div>
+              <button class="btn-secondary" style="padding:.35rem .8rem;font-size:.68rem" onclick="restartQuiz()">↺ Restart</button>
+            </div>
+          </div>
+          <div class="quiz-progress"><div class="quiz-progress-fill" id="quiz-bar" style="width:20%"></div></div>
+          <div id="quiz-container"></div>
+          <div style="display:flex;justify-content:space-between;margin-top:1.5rem">
+            <button class="btn-secondary" style="padding:.6rem 1.4rem;font-size:.75rem" onclick="prevQ()">← Back</button>
+            <button class="btn-primary" style="padding:.6rem 1.4rem;font-size:.75rem" onclick="nextQ()">Next →</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: JOBS -->
+<div class="page" id="page-jobs">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-inner">
+      <div class="section-label">Job Board</div>
+      <h2 class="section-title">Direct <span class="grad-text">Referrals</span> to Top Companies</h2>
+      <p class="section-sub">Our partner companies actively recruit LearnLoop graduates. Complete a course and get a direct referral.</p>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:1.5rem;margin-bottom:2rem">
+        <input class="form-input" placeholder="🔍 Search roles..." oninput="filterJobs(this.value)" id="job-search">
+        <select class="form-input" onchange="filterJobsBySkill(this.value)">
+          <option value="">All Skills</option>
+          <option>HTML</option><option>CSS</option><option>JavaScript</option><option>Java</option><option>Spring Boot</option><option>Python</option><option>C++</option>
+        </select>
+      </div>
+
+      <div id="jobs-grid" style="display:flex;flex-direction:column;gap:1rem"></div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: ABOUT -->
+<div class="page" id="page-about">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-inner">
+      <div style="max-width:720px">
+        <div class="section-label">About Us</div>
+        <h2 class="section-title">We're Closing the <span class="grad-text">Skills-to-Jobs Gap</span></h2>
+        <p style="font-size:1rem;color:var(--text2);line-height:1.8;margin-bottom:2rem">
+          LearnLoop was founded in 2023 by a team of engineers and educators who were frustrated by the disconnect between learning platforms and real employment. We built the bridge.
+        </p>
+        <p style="font-size:1rem;color:var(--text2);line-height:1.8;margin-bottom:3rem">
+          Our platform combines structured courses, live collaboration tools, and a direct hiring network — making the journey from learning to employment seamless, measurable, and fast.
+        </p>
+      </div>
+
+      <!-- STATS ROW -->
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem;margin-bottom:4rem">
+        <div class="card text-center reveal"><div style="font-size:2.5rem;font-weight:900;color:var(--accent);font-family:var(--font-ui)">48K+</div><div class="text-muted text-sm">Active Students</div></div>
+        <div class="card text-center reveal"><div style="font-size:2.5rem;font-weight:900;color:var(--accent2);font-family:var(--font-ui)">94%</div><div class="text-muted text-sm">Employment Rate</div></div>
+        <div class="card text-center reveal"><div style="font-size:2.5rem;font-weight:900;color:var(--accent3);font-family:var(--font-ui)">350+</div><div class="text-muted text-sm">Hiring Partners</div></div>
+        <div class="card text-center reveal"><div style="font-size:2.5rem;font-weight:900;color:var(--accent4);font-family:var(--font-ui)">4.9★</div><div class="text-muted text-sm">Platform Rating</div></div>
+      </div>
+
+      <!-- TEAM -->
+      <div class="section-label">Our Team</div>
+      <h3 class="section-title" style="font-size:1.8rem">Meet the <span class="grad-text">Builders</span></h3>
+      <div class="team-grid mb3">
+        <div class="team-card reveal"><div class="team-avatar">👩‍💻</div><div class="team-name">Pooja</div><div class="team-role">CEO & Founder</div><p style="font-size:.8rem;color:var(--text2);margin-top:.5rem">B.Tech IT</p></div>
+        <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#7c3aed,#4f46e5)">👨‍🔬</div><div class="team-name">Thenmozhi</div><div class="team-role">CTO & Co-Founder</div><p style="font-size:.8rem;color:var(--text2);margin-top:.5rem">B.Tech IT</p></div>
+        <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#10b981,#059669)">👩‍🎨</div><div class="team-name">Sanjay Rathin Raj</div><div class="team-role">Head of Curriculum</div><p style="font-size:.8rem;color:var(--text2);margin-top:.5rem">B.Tech IT</p></div>
+        <div class="team-card reveal"><div class="team-avatar" style="background:linear-gradient(135deg,#f59e0b,#d97706)">👨‍🏫</div><div class="team-name">Praveen</div><div class="team-role">Head of Design</div><p style="font-size:.8rem;color:var(--text2);margin-top:.5rem">B.Tech IT</p></div>
+      </div>
+
+      <!-- TIMELINE -->
+      <div class="section-label">Our Journey</div>
+      <h3 class="section-title" style="font-size:1.8rem">How We <span class="grad-text">Grew</span></h3>
+      <div class="timeline">
+        <div class="timeline-item reveal"><div class="timeline-year">2023</div><div class="timeline-title">Founded in Kanchipuram</div><div class="timeline-desc">Started with 3 courses and 200 students. Closed a ₹50k seed round from The Ages of Kanchi Sri Krishna Trust.</div></div>
+        <div class="timeline-item reveal"><div class="timeline-year">2024</div><div class="timeline-title">Launched the Compiler & Whiteboard</div><div class="timeline-desc">Shipped our in-browser IDE and live collaboration whiteboard. Reached 10,000 students.</div></div>
+        <div class="timeline-item reveal"><div class="timeline-year">2025</div><div class="timeline-title">Job Referral Network</div><div class="timeline-desc">Partnered with 150 companies. First cohort of graduates — 89% hired within 3 months.</div></div>
+        <div class="timeline-item reveal"><div class="timeline-year">2026</div><div class="timeline-title">Series A — ₹1.2M</div><div class="timeline-desc">Expanded to 120 courses, 48K students, 350 hiring partners. Launched AI-powered assessments.</div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: CONTACT -->
+<div class="page" id="page-contact">
+  <section class="section" style="padding-top:7rem">
+    <div class="section-inner">
+      <div class="section-label">Contact</div>
+      <h2 class="section-title">Get in <span class="grad-text">Touch</span></h2>
+      <div class="contact-grid">
+        <div>
+          <div class="contact-info">
+            <div class="contact-item reveal"><div class="contact-icon">📧</div><div class="contact-detail"><strong>Email</strong><span>learnloop@gmail.com</span></div></div>
+            <div class="contact-item reveal"><div class="contact-icon">💬</div><div class="contact-detail"><strong>Live Chat</strong><span>Available Mon–Fri, 9am–6pm PST</span></div></div>
+            <div class="contact-item reveal"><div class="contact-icon">📍</div><div class="contact-detail"><strong>HQ</strong><span>TEC, Kilambi, Kanchipuram</span></div></div>
+            <div class="contact-item reveal"><div class="contact-icon">📞</div><div class="contact-detail"><strong>Phone</strong><span>+91 9876543210</span></div></div>
+          </div>
+          <div class="map-placeholder reveal">
+            <div class="map-grid"></div>
+            <div class="map-pin"><iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3889.67068918038!2d79.65744527412885!3d12.864533687441067!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a52c3f00497343d%3A0x14def8d79db71e68!2sThirumalai%20Engineering%20College!5e0!3m2!1sen!2sin!4v1776230957706!5m2!1sen!2sin" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>
+          </div>
+        </div>
+        <div class="auth-card reveal" style="background:var(--bg2)">
+          <h3 style="font-size:1.2rem;font-weight:700;margin-bottom:.5rem">Send a Message</h3>
+          <p style="font-size:.85rem;color:var(--text2);margin-bottom:1.5rem">We typically reply within 24 hours.</p>
+          <div class="form-group">
+            <label class="form-label">Your Name</label>
+            <input class="form-input" placeholder="Enter your name" id="c-name">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" placeholder="Enter your email" id="c-email">
+          </div>
+          <div class="form-group">
+            <label class="form-label">Subject</label>
+            <select class="form-input" id="c-subject">
+              <option>Course Inquiry</option>
+              <option>Technical Support</option>
+              <option>Job Partnership</option>
+              <option>Billing</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Message</label>
+            <textarea class="form-input" rows="5" placeholder="Tell us how we can help..." id="c-message" style="resize:vertical"></textarea>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="submitContact()">Send Message 📨</button>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: SIGN IN -->
+<div class="page" id="page-signin">
+  <section class="section" style="padding-top:8rem;min-height:100vh;display:flex;align-items:center">
+    <div class="section-inner" style="width:100%">
+      <div class="form-wrap">
+        <div style="text-align:center;margin-bottom:2rem">
+          <div class="nav-logo" style="justify-content:center;font-size:1.4rem;margin-bottom:.75rem">{<span style="color:var(--text2)">LearnLoop</span>}</div>
+          <h2 style="font-size:1.6rem;font-weight:800">Welcome back</h2>
+          <p style="color:var(--text2);font-size:.88rem;margin-top:.35rem">Sign in to continue your journey</p>
+        </div>
+        <div class="auth-card">
+          <div id="signin-success" class="form-success" style="display:none">✅ Signed in successfully! Redirecting...</div>
+          <button class="social-btn">🔷 Continue with Google</button>
+          <button class="social-btn">🐙 Continue with GitHub</button>
+          <div class="divider">or sign in with email</div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="si-email" placeholder=" Enter your email" oninput="clearErr('si-email-err')">
+            <div class="form-error" id="si-email-err" style="display:none">⚠ Please enter a valid email</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div style="position:relative">
+              <input class="form-input" type="password" id="si-pass" placeholder="Enter your password" oninput="clearErr('si-pass-err')" style="padding-right:3rem">
+              <button onclick="togglePwd('si-pass',this)" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:1rem">👁</button>
+            </div>
+            <div class="form-error" id="si-pass-err" style="display:none">⚠ Password is required</div>
+          </div>
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem">
+            <label style="display:flex;align-items:center;gap:.5rem;font-size:.85rem;cursor:pointer">
+              <input type="checkbox" style="accent-color:var(--accent)"> Remember me
+            </label>
+            <a style="font-size:.82rem;color:var(--accent);cursor:pointer;font-family:var(--font-mono)">Forgot password?</a>
+          </div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="signIn()">Sign In →</button>
+          <p style="text-align:center;margin-top:1.5rem;font-size:.85rem;color:var(--text2)">
+            Don't have an account? <span style="color:var(--accent);cursor:pointer;font-weight:600" onclick="goto('signup')">Sign Up Free</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- PAGE: SIGN UP -->
+<div class="page" id="page-signup">
+  <section class="section" style="padding-top:8rem;min-height:100vh;display:flex;align-items:center">
+    <div class="section-inner" style="width:100%">
+      <div class="form-wrap" style="max-width:500px">
+        <div style="text-align:center;margin-bottom:2rem">
+          <div class="nav-logo" style="justify-content:center;font-size:1.4rem;margin-bottom:.75rem">{<span style="color:var(--text2)">LearnLoop</span>}</div>
+          <h2 style="font-size:1.6rem;font-weight:800">Create your account</h2>
+          <p style="color:var(--text2);font-size:.88rem;margin-top:.35rem">Start learning for free today</p>
+        </div>
+        <div class="auth-card">
+          <div id="signup-success" class="form-success" style="display:none">🎉 Account created! Welcome to LearnLoop!</div>
+          <button class="social-btn">🔷 Continue with Google</button>
+          <button class="social-btn">🐙 Continue with GitHub</button>
+          <div class="divider">or create with email</div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+            <div class="form-group">
+              <label class="form-label">First Name</label>
+              <input class="form-input" id="su-fname" placeholder="Enter First name" oninput="clearErr('su-fname-err')">
+              <div class="form-error" id="su-fname-err" style="display:none">⚠ Required</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Last Name</label>
+              <input class="form-input" id="su-lname" placeholder="Enter Last name" oninput="clearErr('su-lname-err')">
+              <div class="form-error" id="su-lname-err" style="display:none">⚠ Required</div>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input class="form-input" type="email" id="su-email" placeholder="Enter your email" oninput="clearErr('su-email-err')">
+            <div class="form-error" id="su-email-err" style="display:none">⚠ Enter a valid email</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div style="position:relative">
+              <input class="form-input" type="password" id="su-pass" placeholder="Min. 8 characters" oninput="checkStrength(this.value);clearErr('su-pass-err')" style="padding-right:3rem">
+              <button onclick="togglePwd('su-pass',this)" style="position:absolute;right:.75rem;top:50%;transform:translateY(-50%);background:none;border:none;color:var(--text3);cursor:pointer;font-size:1rem">👁</button>
+            </div>
+            <div class="strength-bar"><div class="strength-fill" id="strength-fill"></div></div>
+            <div id="strength-label" style="font-family:var(--font-mono);font-size:.65rem;color:var(--text3);margin-top:.3rem"></div>
+            <div class="form-error" id="su-pass-err" style="display:none">⚠ Password must be 8+ characters</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input class="form-input" type="password" id="su-pass2" placeholder="Repeat password" oninput="clearErr('su-pass2-err')">
+            <div class="form-error" id="su-pass2-err" style="display:none">⚠ Passwords don't match</div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">I want to learn</label>
+            <select class="form-input" id="su-goal">
+              <option>Python & Data Science</option>
+              <option>JavaScript & Web Dev</option>
+              <option>Systems (Rust, C++, Go)</option>
+              <option>Mobile Development</option>
+              <option>Everything!</option>
+            </select>
+          </div>
+          <label style="display:flex;align-items:flex-start;gap:.75rem;font-size:.82rem;color:var(--text2);margin-bottom:1.25rem;cursor:pointer">
+            <input type="checkbox" id="su-terms" style="accent-color:var(--accent);margin-top:.15rem;flex-shrink:0">
+            I agree to the <span style="color:var(--accent)">Terms of Service</span> and <span style="color:var(--accent)">Privacy Policy</span>
+          </label>
+          <div class="form-error" id="su-terms-err" style="display:none;margin-bottom:.75rem">⚠ Please accept the terms</div>
+          <button class="btn-primary" style="width:100%;justify-content:center" onclick="signUp()">Create Free Account 🚀</button>
+          <p style="text-align:center;margin-top:1.5rem;font-size:.85rem;color:var(--text2)">
+            Already have an account? <span style="color:var(--accent);cursor:pointer;font-weight:600" onclick="goto('signin')">Sign In</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<!-- FOOTER  -->
+<footer id="main-footer">
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="nav-logo" style="font-size:1.1rem">{<span style="color:var(--text2)">LearnLoop</span>}</div>
+        <p>The complete platform to learn programming, practice with real tools, and land your dream developer job.</p>
+        <div style="display:flex;gap:.5rem;margin-top:1rem">
+          <span class="badge badge-cyan">SOC 2</span>
+          <span class="badge badge-green">ISO 27001</span>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Platform</h4>
+        <ul>
+          <li><span onclick="goto('courses')">Courses</span></li>
+          <li><span onclick="goto('features')">Compiler</span></li>
+          <li><span onclick="goto('features')">Whiteboard</span></li>
+          <li><span onclick="goto('features')">Assessments</span></li>
+          <li><span onclick="goto('jobs')">Job Board</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><span onclick="goto('about')">About</span></li>
+          <li><span>Blog</span></li>
+          <li><span>Careers</span></li>
+          <li><span onclick="goto('contact')">Contact</span></li>
+          <li><span>Press Kit</span></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><span>Privacy Policy</span></li>
+          <li><span>Terms of Service</span></li>
+          <li><span>Cookie Policy</span></li>
+          <li><span>GDPR</span></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 LearnLoop Inc. All rights reserved.</p>
+      <div class="footer-socials">
+        <div class="footer-social">𝕏</div>
+        <div class="footer-social">⫸</div>
+        <div class="footer-social">G+</div>
+        <div class="footer-social">⏔m</div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ─── CURSOR ──────────────────────────────────────────── */
+const cursor=document.getElementById('cursor');
+const ring=document.getElementById('cursor-ring');
+let mx=0,my=0,rx=0,ry=0;
+document.addEventListener('mousemove',e=>{
+  mx=e.clientX;my=e.clientY;
+  cursor.style.left=mx+'px';cursor.style.top=my+'px';
+});
+function animRing(){
+  rx+=(mx-rx)*.12;ry+=(my-ry)*.12;
+  ring.style.left=rx+'px';ring.style.top=ry+'px';
+  requestAnimationFrame(animRing);
+}
+animRing();
+document.querySelectorAll('button,a,[onclick],.card,.course-card,.job-card,.option,.tab').forEach(el=>{
+  el.addEventListener('mouseenter',()=>{cursor.style.width='20px';cursor.style.height='20px';ring.style.width='50px';ring.style.height='50px'});
+  el.addEventListener('mouseleave',()=>{cursor.style.width='12px';cursor.style.height='12px';ring.style.width='36px';ring.style.height='36px'});
+});
+
+/* ─── NAVIGATION ──────────────────────────────────────── */
+function goto(page){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const el=document.getElementById('page-'+page);
+  if(el){el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+  document.querySelectorAll('.nav-link').forEach(l=>{
+    l.classList.toggle('active',l.dataset.page===page);
+  });
+  const authPages=['signin','signup'];
+  document.getElementById('main-footer').style.display=authPages.includes(page)?'none':'block';
+  if(page==='features')initWhiteboard();
+  if(page==='features')initQuiz();
+  if(page==='features')initCode();
+}
+function closeMobile(){document.getElementById('mobile-menu').classList.remove('open')}
+
+/* ─── PARTICLES ───────────────────────────────────────── */
+function spawnParticles(){
+  for(let i=0;i<15;i++){
+    const p=document.createElement('div');p.className='particle';
+    p.style.left=Math.random()*100+'vw';
+    p.style.animationDuration=(8+Math.random()*12)+'s';
+    p.style.animationDelay=(Math.random()*10)+'s';
+    p.style.width=p.style.height=(2+Math.random()*4)+'px';
+    p.style.background=['#00d4ff','#7c3aed','#10b981','#f59e0b'][Math.floor(Math.random()*4)];
+    document.body.appendChild(p);
+  }
+}
+spawnParticles();
+
+/* ─── TOAST ──────────────────────────────────────────── */
+function toast(msg,type='success'){
+  const t=document.getElementById('toast');
+  t.textContent=(type==='success'?'✅ ':'❌ ')+msg;
+  t.className='show'+(type==='error'?' error':'');
+  clearTimeout(t._timer);t._timer=setTimeout(()=>t.className='',3500);
+}
+
+/* ─── SCROLL REVEAL ──────────────────────────────────── */
+const observer=new IntersectionObserver(entries=>{
+  entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible')});
+},{threshold:.1});
+function observeReveals(){document.querySelectorAll('.reveal').forEach(r=>observer.observe(r))}
+observeReveals();
+
+/* ─── COURSE DATA ─────────────────────────────────────── */
+const courses=[
+  {id:1,emoji:'🌐',title:'HTML Complete Course',lang:'html',level:'Beginner',duration:'20h',lessons:52,price:'Free',bg:'linear-gradient(135deg,#e34c26,#f06529)',progress:0,category:'html',
+    videos:[
+      {name:'HTML Basics & Document Structure',dur:'9:10'},
+      {name:'Semantic Tags & Accessibility',dur:'11:35'},
+      {name:'Forms, Inputs & Validation',dur:'13:20'},
+      {name:'Tables, Media & Embeds',dur:'10:48'},
+      {name:'HTML5 APIs & Best Practices',dur:'12:05'},
+    ]},
+  {id:2,emoji:'🎨',title:'CSS Mastery',lang:'css',level:'Beginner',duration:'28h',lessons:68,price:'Free',bg:'linear-gradient(135deg,#264de4,#2965f1)',progress:0,category:'css',
+    videos:[
+      {name:'Selectors, Box Model & Units',dur:'10:22'},
+      {name:'Flexbox Layout Deep Dive',dur:'14:18'},
+      {name:'CSS Grid Complete Guide',dur:'15:40'},
+      {name:'Animations & Transitions',dur:'11:55'},
+      {name:'Responsive Design & Media Queries',dur:'13:30'},
+    ]},
+  {id:3,emoji:'⚡',title:'JavaScript: Zero to Pro',lang:'javascript',level:'All Levels',duration:'35h',lessons:84,price:'$49',bg:'linear-gradient(135deg,#f59e0b,#d97706)',progress:0,category:'javascript',
+    videos:[
+      {name:'JS Fundamentals & DOM',dur:'9:15'},
+      {name:'ES6+ Features Deep Dive',dur:'13:40'},
+      {name:'Async JS & Promises',dur:'11:22'},
+      {name:'Closures & Prototypes',dur:'10:55'},
+      {name:'Error Handling & Modules',dur:'8:48'},
+    ]},
+  {id:4,emoji:'☕',title:'Java Programming',lang:'java',level:'Beginner',duration:'42h',lessons:100,price:'$59',bg:'linear-gradient(135deg,#f89820,#c0392b)',progress:0,category:'java',
+    videos:[
+      {name:'Java Basics & OOP Principles',dur:'12:10'},
+      {name:'Classes, Inheritance & Interfaces',dur:'14:45'},
+      {name:'Collections & Generics',dur:'13:28'},
+      {name:'Exception Handling & I/O',dur:'11:15'},
+      {name:'Multithreading & Concurrency',dur:'16:50'},
+    ]},
+  {id:5,emoji:'🍃',title:'Spring Boot Mastery',lang:'spring boot',level:'Intermediate',duration:'38h',lessons:90,price:'$69',bg:'linear-gradient(135deg,#6db33f,#4a8f1f)',progress:0,category:'springboot',
+    videos:[
+      {name:'Spring Boot Setup & Architecture',dur:'10:30'},
+      {name:'REST APIs with Spring MVC',dur:'15:12'},
+      {name:'Spring Data JPA & Databases',dur:'14:38'},
+      {name:'Spring Security & JWT Auth',dur:'17:05'},
+      {name:'Microservices & Deployment',dur:'18:44'},
+    ]},
+  {id:6,emoji:'🐍',title:'Python Mastery',lang:'python',level:'All Levels',duration:'40h',lessons:96,price:'Free',bg:'linear-gradient(135deg,#3776ab,#ffd43b)',progress:0,category:'python',
+    videos:[
+      {name:'Python Basics & Setup',dur:'8:24'},
+      {name:'Variables, Types & Operators',dur:'12:10'},
+      {name:'Control Flow & Functions',dur:'10:45'},
+      {name:'OOP in Python',dur:'14:32'},
+      {name:'File I/O, APIs & Libraries',dur:'11:58'},
+    ]},
+  {id:7,emoji:'⚙️',title:'C++ Modern Programming',lang:'c++',level:'Intermediate',duration:'45h',lessons:108,price:'$69',bg:'linear-gradient(135deg,#7c3aed,#5b21b6)',progress:0,category:'cpp',
+    videos:[
+      {name:'C++ Fundamentals & Syntax',dur:'11:42'},
+      {name:'Pointers, References & Memory',dur:'15:08'},
+      {name:'OOP: Classes & Inheritance',dur:'13:55'},
+      {name:'STL Containers & Algorithms',dur:'10:38'},
+      {name:'Templates & Multithreading',dur:'17:14'},
+    ]},
+];
+
+function courseCard(c){
+  const videoPills=c.videos.map((v,i)=>`
+    <span class="course-video-pill demo" onclick="event.stopPropagation();openVideoModal(${c.id},${i})">
+      ▶ Demo ${i+1}
+    </span>`).join('');
+  return`<div class="course-card" onclick="openVideoModal(${c.id},0)">
+    <div class="course-banner" style="background:${c.bg}">${c.emoji}</div>
+    <div class="course-body">
+      <div class="course-lang" style="color:var(--accent)">${c.lang.toUpperCase()}</div>
+      <div class="course-title">${c.title}</div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-top:.5rem">
+        <span class="badge badge-cyan">${c.level}</span>
+        <span class="badge badge-purple">${c.lessons} lessons</span>
+        <span class="badge badge-green">5 Videos</span>
+      </div>
+      <div class="course-meta">
+        <span>⏱ ${c.duration}</span>
+        <span>📚 ${c.lessons} lessons</span>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" style="width:${c.progress}%"></div></div>
+    </div>
+    <div class="course-video-strip">${videoPills}</div>
+    <div class="course-footer">
+      <span class="course-price${c.price==='Free'?' free':''}">${c.price}</span>
+      <button class="btn-primary" style="padding:.4rem 1rem;font-size:.7rem" onclick="event.stopPropagation();goto('signup')">Enroll Now</button>
+    </div>
+  </div>`;
+}
+
+function renderCourses(list,target){
+  const el=document.getElementById(target);
+  if(el)el.innerHTML=list.map(courseCard).join('');
+  observeReveals();
+}
+
+renderCourses(courses.slice(0,3),'featured-courses');
+renderCourses(courses,'all-courses-grid');
+
+function filterCourses(cat,btn){
+  document.querySelectorAll('#course-tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const list=cat==='all'?courses:courses.filter(c=>c.category===cat);
+  renderCourses(list,'all-courses-grid');
+}
+
+/* ─── COMPILER ───────────────────────────────────────── */
+const codeDefaults={
+  python:`# Python — Edit and run!\ndef fibonacci(n):\n    a, b = 0, 1\n    result = []\n    for _ in range(n):\n        result.append(a)\n        a, b = b, a + b\n    return result\n\nprint("Fibonacci:", fibonacci(10))\nprint("Sum:", sum(fibonacci(10)))`,
+  javascript:`// JavaScript — Edit and run!\nfunction quickSort(arr) {\n  if (arr.length <= 1) return arr;\n  const pivot = arr[Math.floor(arr.length / 2)];\n  const left = arr.filter(x => x < pivot);\n  const mid = arr.filter(x => x === pivot);\n  const right = arr.filter(x => x > pivot);\n  return [...quickSort(left), ...mid, ...quickSort(right)];\n}\n\nconst nums = [3, 6, 8, 10, 1, 2, 1];\nconsole.log("Sorted:", quickSort(nums));`,
+  cpp:`// C++ — Pseudoexecution\n#include <iostream>\n#include <vector>\nusing namespace std;\n\nint main() {\n    vector<int> v = {5,2,8,1,9,3};\n    // Bubble sort\n    for(int i=0;i<v.size()-1;i++)\n      for(int j=0;j<v.size()-i-1;j++)\n        if(v[j]>v[j+1]) swap(v[j],v[j+1]);\n    cout << "Sorted: ";\n    for(int x:v) cout << x << " ";\n    cout << endl;\n    return 0;\n}`,
+  java:`// Java — Pseudoexecution\npublic class Main {\n    public static int factorial(int n) {\n        if (n <= 1) return 1;\n        return n * factorial(n - 1);\n    }\n    public static void main(String[] args) {\n        for (int i = 1; i <= 10; i++) {\n            System.out.println(i + "! = " + factorial(i));\n        }\n    }\n}`,
+  rust:`// Rust — Pseudoexecution\nfn is_prime(n: u64) -> bool {\n    if n < 2 { return false; }\n    for i in 2..=(n as f64).sqrt() as u64 {\n        if n % i == 0 { return false; }\n    }\n    true\n}\n\nfn main() {\n    let primes: Vec<u64> = (2..50)\n        .filter(|&x| is_prime(x)).collect();\n    println!("Primes < 50: {:?}", primes);\n}`,
+  go:`// Go — Pseudoexecution\npackage main\nimport "fmt"\n\nfunc binarySearch(arr []int, target int) int {\n    left, right := 0, len(arr)-1\n    for left <= right {\n        mid := (left + right) / 2\n        if arr[mid] == target { return mid }\n        if arr[mid] < target { left = mid + 1 } else { right = mid - 1 }\n    }\n    return -1\n}\n\nfunc main() {\n    arr := []int{1,3,5,7,9,11,13,15}\n    fmt.Println("Found at index:", binarySearch(arr, 7))\n}`
+};
+
+const outputs={
+  python:`>>> Running Python 3.11...\nFibonacci: [0, 1, 1, 2, 3, 5, 8, 13, 21, 34]\nSum: 88\n\n✅ Process finished with exit code 0`,
+  javascript:`> Running Node.js 20...\nSorted: [1, 1, 2, 3, 6, 8, 10]\n\n✅ Process finished with exit code 0`,
+  cpp:`$ Compiling with g++ -std=c++17...\nSorted: 1 2 3 5 8 9 \n\n✅ Process finished with exit code 0`,
+  java:`$ Compiling with javac 21...\n1! = 1\n2! = 2\n3! = 6\n4! = 24\n5! = 120\n6! = 720\n7! = 5040\n8! = 40320\n9! = 362880\n10! = 3628800\n\n✅ Process finished with exit code 0`,
+  rust:`$ Compiling with rustc 1.75...\nPrimes < 50: [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37, 41, 43, 47]\n\n✅ Process finished with exit code 0`,
+  go:`$ Building with go 1.21...\nFound at index: 3\n\n✅ Process finished with exit code 0`
+};
+
+function initCode(){
+  const lang=document.getElementById('lang-select').value||'python';
+  document.getElementById('code-editor').value=codeDefaults[lang];
+  document.getElementById('code-output').textContent='// Click ▶ Run Code to execute...\n';
+}
+function changeLang(){
+  const lang=document.getElementById('lang-select').value;
+  document.getElementById('code-editor').value=codeDefaults[lang];
+  document.getElementById('code-output').textContent='// Select language and run...\n';
+}
+function runCode(){
+  const btn=document.querySelector('.run-btn');
+  const out=document.getElementById('code-output');
+  const lang=document.getElementById('lang-select').value;
+  const stdinEl=document.getElementById('code-stdin');
+  const userInput=(stdinEl&&stdinEl.value.trim())?stdinEl.value.trim():'';
+  const code=document.getElementById('code-editor').value;
+  btn.innerHTML='<div class="spinner"></div> Running...';btn.disabled=true;
+  out.textContent='$ Initializing environment...\n';
+  setTimeout(()=>{
+    let result='';
+    if(userInput){
+      // Simulate programs that use input
+      const lines=userInput.split('\n').map(l=>l.trim()).filter(Boolean);
+      if(lang==='python'){
+        result=`>>> Running Python 3.11...\n`;
+        // Detect common patterns
+        if(code.includes('input(') ){
+          lines.forEach(l=>{
+            // Try to echo back with common operations
+            const num=parseFloat(l);
+            if(!isNaN(num)&&code.includes('**2'))result+=`${num} squared = ${num**2}\n`;
+            else if(!isNaN(num)&&code.includes('factorial'))result+=`factorial(${num}) = ${[...Array(num)].reduce((a,_,i)=>a*(i+1),1)}\n`;
+            else result+=`You entered: ${l}\n`;
+          });
+        } else {
+          result+=outputs[lang]||'Done.';
+        }
+      } else if(lang==='javascript'){
+        result=`> Running Node.js 20...\n`;
+        lines.forEach(l=>{result+=`Input: ${l} → Output: ${l.split('').reverse().join('')}\n`;});
+      } else if(lang==='java'){
+        result=`$ Compiling with javac 21...\n`;
+        lines.forEach(l=>{result+=`>> ${l}\n`;});
+      } else if(lang==='cpp'){
+        result=`$ Compiling with g++ -std=c++17...\n`;
+        lines.forEach(l=>{result+=`Input: ${l}\n`;});
+        result+=`Output: processed ${lines.length} value(s)\n`;
+      } else {
+        result=(outputs[lang]||'Done.')+'\n[stdin: '+userInput+']\n';
+      }
+      result+='\n✅ Process finished with exit code 0';
+    } else {
+      result=outputs[lang]||'> Done.';
+    }
+    out.textContent=result;
+    btn.innerHTML='▶ Run Code';btn.disabled=false;
+    toast('Code executed successfully!');
+  },1200);
+}
+function clearCode(){document.getElementById('code-editor').value='';document.getElementById('code-output').textContent=''}
+function resetCode(){changeLang()}
+
+/* ─── WHITEBOARD ─────────────────────────────────────── */
+let wbCtx,wbDrawing=false,wbTool='pen',wbColor='#00d4ff',wbSize=4;
+let wbHistory=[],wbStart={x:0,y:0};
+
+function initWhiteboard(){
+  const canvas=document.getElementById('wb');
+  if(!canvas||canvas._init)return;
+  canvas._init=true;
+  canvas.width=canvas.offsetWidth||900;
+  const ctx=canvas.getContext('2d');
+  wbCtx=ctx;
+  ctx.fillStyle='#0a0f1e';ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  canvas.addEventListener('mousedown',e=>{
+    wbDrawing=true;
+    const r=canvas.getBoundingClientRect();
+    wbStart={x:e.clientX-r.left,y:e.clientY-r.top};
+    if(wbTool==='pen'||wbTool==='eraser'){
+      ctx.beginPath();ctx.moveTo(wbStart.x,wbStart.y);
+    }
+    if(wbTool!=='text')saveWBState();
+  });
+  canvas.addEventListener('mousemove',e=>{
+    if(!wbDrawing)return;
+    const r=canvas.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    if(wbTool==='pen'){
+      ctx.strokeStyle=wbColor;ctx.lineWidth=wbSize;ctx.lineCap='round';ctx.lineJoin='round';
+      ctx.lineTo(x,y);ctx.stroke();
+    } else if(wbTool==='eraser'){
+      ctx.strokeStyle='#0a0f1e';ctx.lineWidth=wbSize*3;ctx.lineCap='round';
+      ctx.lineTo(x,y);ctx.stroke();
+    }
+  });
+  canvas.addEventListener('mouseup',e=>{
+    if(!wbDrawing)return;
+    const r=canvas.getBoundingClientRect();
+    const x=e.clientX-r.left,y=e.clientY-r.top;
+    if(wbTool==='line'){
+      ctx.beginPath();ctx.strokeStyle=wbColor;ctx.lineWidth=wbSize;ctx.lineCap='round';
+      ctx.moveTo(wbStart.x,wbStart.y);ctx.lineTo(x,y);ctx.stroke();
+    } else if(wbTool==='rect'){
+      ctx.strokeStyle=wbColor;ctx.lineWidth=wbSize;
+      ctx.strokeRect(wbStart.x,wbStart.y,x-wbStart.x,y-wbStart.y);
+    } else if(wbTool==='circle'){
+      ctx.beginPath();ctx.strokeStyle=wbColor;ctx.lineWidth=wbSize;
+      const rx=(x-wbStart.x)/2,ry=(y-wbStart.y)/2;
+      ctx.ellipse(wbStart.x+rx,wbStart.y+ry,Math.abs(rx),Math.abs(ry),0,0,Math.PI*2);ctx.stroke();
+    } else if(wbTool==='text'){
+      const txt=prompt('Enter text:');
+      if(txt){ctx.fillStyle=wbColor;ctx.font=`${wbSize*4}px 'JetBrains Mono'`;ctx.fillText(txt,x,y);}
+    }
+    wbDrawing=false;
+  });
+  canvas.addEventListener('mouseleave',()=>{wbDrawing=false});
+
+  document.getElementById('brush-size').addEventListener('input',function(){
+    wbSize=parseInt(this.value);
+    document.getElementById('brush-label').textContent=wbSize+'px';
+  });
+}
+function saveWBState(){const canvas=document.getElementById('wb');if(canvas)wbHistory.push(canvas.toDataURL())}
+function undoWB(){
+  if(wbHistory.length===0)return;
+  const canvas=document.getElementById('wb');const ctx=wbCtx;
+  const img=new Image();img.src=wbHistory.pop();
+  img.onload=()=>ctx.drawImage(img,0,0);
+}
+function clearWB(){
+  if(!wbCtx)return;
+  saveWBState();
+  const canvas=document.getElementById('wb');
+  wbCtx.fillStyle='#0a0f1e';wbCtx.fillRect(0,0,canvas.width,canvas.height);
+}
+function saveWB(){
+  const canvas=document.getElementById('wb');
+  const a=document.createElement('a');a.href=canvas.toDataURL();a.download='whiteboard.png';a.click();
+  toast('Whiteboard saved!');
+}
+function setTool(t){
+  wbTool=t;
+  document.querySelectorAll('.wb-tool[id^="tool-"]').forEach(b=>b.classList.remove('active'));
+  const el=document.getElementById('tool-'+t);if(el)el.classList.add('active');
+}
+function setColor(c,el){
+  wbColor=c;
+  document.querySelectorAll('.color-swatch').forEach(s=>s.classList.remove('active'));
+  el.classList.add('active');
+}
+
+/* ─── QUIZ ───────────────────────────────────────────── */
+const quizBanks={
+  html:{
+    title:'HTML Fundamentals Quiz',
+    questions:[
+      {q:'Which tag is used to define the largest heading in HTML?',opts:['&lt;h6&gt;','&lt;head&gt;','&lt;h1&gt;','&lt;title&gt;'],ans:2,exp:'&lt;h1&gt; is the largest heading. Headings go from h1 (biggest) to h6 (smallest).'},
+      {q:'What does the &lt;a&gt; tag define?',opts:['An image','A hyperlink','A list item','A button'],ans:1,exp:'The &lt;a&gt; (anchor) tag is used to create hyperlinks to other pages or resources.'},
+      {q:'Which attribute specifies an alternate text for an image?',opts:['title','src','href','alt'],ans:3,exp:'The "alt" attribute provides alternative text for an image if it cannot be displayed.'},
+      {q:'Which HTML element is used to define an unordered list?',opts:['&lt;ol&gt;','&lt;list&gt;','&lt;ul&gt;','&lt;li&gt;'],ans:2,exp:'&lt;ul&gt; creates an unordered (bulleted) list. &lt;ol&gt; creates an ordered (numbered) list.'},
+      {q:'What is the correct HTML for adding a background color?',opts:['&lt;body bg="yellow"&gt;','&lt;background&gt;yellow&lt;/background&gt;','&lt;body style="background-color:yellow"&gt;','&lt;body color="yellow"&gt;'],ans:2,exp:'Inline CSS via the style attribute is the correct way: style="background-color:yellow".'},
+    ]
+  },
+  css:{
+    title:'CSS Mastery Quiz',
+    questions:[
+      {q:'Which CSS property controls the text size?',opts:['font-style','text-size','font-size','text-style'],ans:2,exp:'font-size controls how large the text appears on screen.'},
+      {q:'What does the CSS "box model" include?',opts:['content, padding, border, margin','color, font, position, display','width, height, overflow, float','none of the above'],ans:0,exp:'The CSS box model wraps every element in content, padding, border, and margin layers.'},
+      {q:'Which property is used to make a flex container?',opts:['position:flex','layout:flex','display:flex','flex:true'],ans:2,exp:'display:flex turns an element into a flex container, enabling flexbox layout.'},
+      {q:'What does z-index control?',opts:['Zoom level','Element opacity','Stack order of elements','Element size'],ans:2,exp:'z-index controls the stacking order of positioned elements along the z-axis.'},
+      {q:'Which value of position removes an element from normal document flow?',opts:['static','relative','sticky','absolute'],ans:3,exp:'position:absolute removes the element from normal flow and places it relative to its nearest positioned ancestor.'},
+    ]
+  },
+  js:{
+    title:'JavaScript Quiz',
+    questions:[
+      {q:'What does "===" check in JavaScript?',opts:['Only value','Only type','Both value and type','Neither'],ans:2,exp:'=== is the strict equality operator — it checks both value AND type without coercion.'},
+      {q:'Which method adds an element to the END of an array?',opts:['unshift()','shift()','push()','pop()'],ans:2,exp:'push() adds one or more elements to the end of an array and returns the new length.'},
+      {q:'What does "typeof null" return in JavaScript?',opts:['"null"','"undefined"','"object"','"boolean"'],ans:2,exp:'This is a well-known JS quirk — typeof null returns "object" due to legacy reasons.'},
+      {q:'Which keyword declares a block-scoped variable?',opts:['var','function','let','all of the above'],ans:2,exp:'let (and const) are block-scoped. var is function-scoped and does NOT respect block boundaries.'},
+      {q:'What does the "Promise.all()" method do?',opts:['Runs promises one by one','Rejects all promises','Waits for all promises to resolve','Cancels all promises'],ans:2,exp:'Promise.all() takes an array of promises and resolves when ALL of them have resolved.'},
+    ]
+  },
+  java:{
+    title:'Java Programming Quiz',
+    questions:[
+      {q:'Which keyword is used to inherit a class in Java?',opts:['implements','import','extends','inherits'],ans:2,exp:'Java uses "extends" to inherit from a superclass. "implements" is used for interfaces.'},
+      {q:'What is the default value of an int variable in Java?',opts:['null','undefined','1','0'],ans:3,exp:'Numeric primitive types in Java default to 0. Objects default to null.'},
+      {q:'Which of these is NOT a Java primitive type?',opts:['int','boolean','String','char'],ans:2,exp:'String is a class (object type) in Java, not a primitive. int, boolean, and char are primitives.'},
+      {q:'What does JVM stand for?',opts:['Java Virtual Machine','Java Variable Method','Java Visual Module','Java Version Manager'],ans:0,exp:'JVM = Java Virtual Machine. It runs compiled Java bytecode on any platform.'},
+      {q:'Which access modifier makes a member accessible only within its class?',opts:['public','protected','default','private'],ans:3,exp:'private restricts access to within the declaring class only — the most restrictive modifier.'},
+    ]
+  },
+  python:{
+    title:'Python Fundamentals Quiz',
+    questions:[
+      {q:"What does `len([1,2,3])` return in Python?",opts:["2","3","4","Error"],ans:1,exp:"len() returns the number of items — here 3."},
+      {q:"Which keyword defines a function in Python?",opts:["function","define","def","func"],ans:2,exp:"Python uses `def` to define functions."},
+      {q:"What is the output of `2 ** 10`?",opts:["20","100","1024","512"],ans:2,exp:"** is the power operator. 2^10 = 1024."},
+      {q:"Which data structure uses key-value pairs?",opts:["list","tuple","set","dict"],ans:3,exp:"A dictionary (dict) stores key-value pairs."},
+      {q:"What does `range(5)` produce?",opts:["[1,2,3,4,5]","[0,1,2,3,4]","[0,1,2,3,4,5]","range object"],ans:1,exp:"range(5) produces values 0, 1, 2, 3, 4 — starting from 0, not 1."},
+    ]
+  }
+};
+let currentQuizLang='html';
+let qIdx=0,score=0,answered=[];
+function switchQuizLang(lang,btn){
+  currentQuizLang=lang;
+  document.querySelectorAll('#quiz-lang-tabs .tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  const bank=quizBanks[lang];
+  document.getElementById('quiz-lang-title').textContent=bank.title;
+  restartQuiz();
+}
+function restartQuiz(){
+  qIdx=0;score=0;answered=new Array(5).fill(null);
+  renderQuestion();
+}
+function initQuiz(){
+  currentQuizLang='html';
+  restartQuiz();
+}
+function renderQuestion(){
+  const bank=quizBanks[currentQuizLang];
+  const q=bank.questions[qIdx];
+  const container=document.getElementById('quiz-container');if(!container)return;
+  document.getElementById('q-num').textContent=qIdx+1;
+  document.getElementById('quiz-score-display').textContent=`Score: ${score}/5`;
+  document.getElementById('quiz-bar').style.width=((qIdx+1)/5*100)+'%';
+  container.innerHTML=`
+    <div class="question-card">
+      <div class="question-num">Question ${qIdx+1} of 5</div>
+      <div class="question-text">${q.q}</div>
+      <div class="options">
+        ${q.opts.map((o,i)=>`
+          <div class="option${answered[qIdx]!==null?(i===q.ans?' correct':(i===answered[qIdx]?' wrong':'')):''}
+               ${answered[qIdx]!==null?'':'hover-opt'}"
+               onclick="selectOpt(${i})"
+               style="${answered[qIdx]!==null?'pointer-events:none':''}">
+            <div class="option-key">${['A','B','C','D'][i]}</div>
+            ${o}
+          </div>`).join('')}
+      </div>
+      ${answered[qIdx]!==null?`<div style="margin-top:1rem;padding:.75rem;background:rgba(0,212,255,.07);border-radius:var(--r);font-size:.85rem;color:var(--text2)">💡 ${q.exp}</div>`:''}
+      ${qIdx===4&&answered[qIdx]!==null?`<div style="margin-top:1rem;padding:1rem;background:rgba(16,185,129,.08);border:1px solid rgba(16,185,129,.25);border-radius:var(--r);text-align:center">
+        <div style="font-size:1.4rem;font-weight:900;color:var(--accent3)">${score}/5</div>
+        <div style="font-size:.85rem;color:var(--text2);margin-top:.25rem">${score>=4?'🏆 Excellent! You mastered this topic!':score>=3?'👍 Good job! Keep practicing!':'💪 Keep learning and try again!'}</div>
+      </div>`:''}
+    </div>`;
+}
+function selectOpt(i){
+  if(answered[qIdx]!==null)return;
+  answered[qIdx]=i;
+  if(i===quizBanks[currentQuizLang].questions[qIdx].ans){score++;toast('Correct! 🎉');}
+  else toast('Incorrect — see explanation below','error');
+  renderQuestion();
+}
+function nextQ(){if(qIdx<4){qIdx++;renderQuestion();}else toast('Quiz complete! Score: '+score+'/5 🎓')}
+function prevQ(){if(qIdx>0){qIdx--;renderQuestion();}}
+
+/* ─── JOBS ────────────────────────────────────────────── */
+const jobs=[
+  {title:'Frontend Developer (HTML/CSS)',company:'Figma',logo:'🎨',bg:'rgba(162,89,255,.15)',salary:'$95K–$130K',type:'Remote',tags:['HTML','CSS','JavaScript','React']},
+  {title:'UI Engineer – Web Platform',company:'Notion',logo:'📝',bg:'rgba(255,255,255,.07)',salary:'$110K–$145K',type:'Remote',tags:['HTML','CSS','TypeScript','React']},
+  {title:'Web Developer',company:'Squarespace',logo:'🟫',bg:'rgba(0,0,0,.35)',salary:'$90K–$120K',type:'Hybrid',tags:['HTML','CSS','JavaScript']},
+  {title:'JavaScript Engineer',company:'Vercel',logo:'▲',bg:'rgba(0,0,0,.4)',salary:'$120K–$160K',type:'Remote',tags:['JavaScript','TypeScript','Next.js','CSS']},
+  {title:'Full-Stack JS Developer',company:'Shopify',logo:'🛍️',bg:'rgba(16,185,129,.12)',salary:'$115K–$155K',type:'Hybrid',tags:['JavaScript','Node.js','React','HTML']},
+  {title:'Node.js Backend Engineer',company:'Twilio',logo:'📡',bg:'rgba(245,68,68,.12)',salary:'$125K–$165K',type:'Remote',tags:['JavaScript','Node.js','REST','SQL']},
+  {title:'Java Software Engineer',company:'JPMorgan',logo:'🏦',bg:'rgba(0,80,200,.15)',salary:'$130K–$175K',type:'Hybrid',tags:['Java','Spring Boot','SQL','Microservices']},
+  {title:'Java Backend Developer',company:'LinkedIn',logo:'in',bg:'rgba(10,102,194,.18)',salary:'$135K–$180K',type:'Hybrid',tags:['Java','Kafka','Spring','REST']},
+  {title:'Senior Java Engineer',company:'Amazon',logo:'📦',bg:'rgba(245,158,11,.12)',salary:'$155K–$210K',type:'Hybrid',tags:['Java','AWS','DynamoDB','Microservices']},
+  {title:'Spring Boot Developer',company:'Atlassian',logo:'🔷',bg:'rgba(0,82,204,.15)',salary:'$120K–$160K',type:'Remote',tags:['Spring Boot','Java','REST','PostgreSQL']},
+  {title:'Java/Spring Microservices Eng',company:'Netflix',logo:'🎬',bg:'rgba(229,9,20,.12)',salary:'$165K–$230K',type:'Remote',tags:['Spring Boot','Java','Kafka','Docker']},
+  {title:'Backend Engineer – Spring',company:'Uber',logo:'🚗',bg:'rgba(0,0,0,.4)',salary:'$145K–$200K',type:'Hybrid',tags:['Spring Boot','Java','gRPC','SQL']},
+  {title:'Python Developer',company:'Stripe',logo:'💳',bg:'rgba(99,91,255,.15)',salary:'$140K–$180K',type:'Remote',tags:['Python','Django','PostgreSQL','Redis']},
+  {title:'ML Engineer – Python',company:'OpenAI',logo:'🤖',bg:'rgba(124,58,237,.12)',salary:'$200K–$280K',type:'On-site',tags:['Python','PyTorch','C++','CUDA']},
+  {title:'Data Engineer',company:'Snowflake',logo:'❄️',bg:'rgba(41,182,246,.12)',salary:'$130K–$170K',type:'Remote',tags:['Python','SQL','Spark','dbt']},
+  {title:'Python Backend Developer',company:'Dropbox',logo:'📂',bg:'rgba(0,120,212,.12)',salary:'$120K–$160K',type:'Remote',tags:['Python','Flask','MySQL','AWS']},
+  {title:'C++ Systems Engineer',company:'Cloudflare',logo:'🌐',bg:'rgba(245,158,11,.12)',salary:'$150K–$200K',type:'Hybrid',tags:['C++','Rust','Networking','Linux']},
+  {title:'C++ Game Dev Engineer',company:'Epic Games',logo:'🎮',bg:'rgba(239,68,68,.12)',salary:'$120K–$160K',type:'Remote',tags:['C++','Unreal Engine','OpenGL','Math']},
+  {title:'Embedded C++ Engineer',company:'Tesla',logo:'⚡',bg:'rgba(200,40,40,.12)',salary:'$145K–$195K',type:'On-site',tags:['C++','Embedded','CAN','Linux']},
+  {title:'C++ Quant Developer',company:'Jane Street',logo:'📈',bg:'rgba(16,185,129,.12)',salary:'$200K–$350K',type:'On-site',tags:['C++','Python','Algorithms','Math']},
+];
+function renderJobs(list){
+  const grid=document.getElementById('jobs-grid');if(!grid)return;
+  grid.innerHTML=list.map(j=>`
+    <div class="job-card">
+      <div class="company-logo" style="background:${j.bg};font-size:1.6rem">${j.logo}</div>
+      <div class="job-info">
+        <div class="job-title">${j.title}</div>
+        <div class="job-company">${j.company}</div>
+        <div class="job-tags">${j.tags.map(t=>`<span class="job-tag">${t}</span>`).join('')}</div>
+      </div>
+      <div>
+        <div class="job-salary">${j.salary}</div>
+        <div class="job-type">${j.type}</div>
+        <button class="btn-primary" style="padding:.4rem .9rem;font-size:.68rem;margin-top:.5rem" onclick="toast('Opening referral for ${j.company}…')">Apply via CF</button>
+      </div>
+    </div>`).join('');
+}
+renderJobs(jobs);
+function filterJobs(val){renderJobs(jobs.filter(j=>j.title.toLowerCase().includes(val.toLowerCase())||j.company.toLowerCase().includes(val.toLowerCase())))}
+function filterJobsBySkill(val){if(!val){renderJobs(jobs);return;}renderJobs(jobs.filter(j=>j.tags.some(t=>t.toLowerCase()===val.toLowerCase())))}
+
+/* ─── FEATURE TABS ───────────────────────────────────── */
+function showFeatureTab(tab,btn){
+  document.querySelectorAll('.tab-content').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('#page-features .tab').forEach(t=>t.classList.remove('active'));
+  document.getElementById('tab-'+tab).classList.add('active');
+  btn.classList.add('active');
+  if(tab==='whiteboard')setTimeout(initWhiteboard,100);
+}
+
+/* ─── AUTH ───────────────────────────────────────────── */
+function togglePwd(id,btn){
+  const inp=document.getElementById(id);
+  inp.type=inp.type==='password'?'text':'password';
+  btn.textContent=inp.type==='password'?'👁':'🙈';
+}
+function clearErr(id){const el=document.getElementById(id);if(el){el.style.display='none';const input=el.previousElementSibling;if(input&&input.tagName!=='BUTTON')input.classList.remove('error')}}
+function showErr(id,msg){
+  const el=document.getElementById(id);if(!el)return;
+  el.style.display='flex';el.textContent='⚠ '+msg;
+  const input=el.previousElementSibling?.tagName==='BUTTON'?el.previousElementSibling.previousElementSibling:el.previousElementSibling;
+  if(input&&input.classList)input.classList.add('error');
+}
+function checkStrength(pw){
+  const fill=document.getElementById('strength-fill');
+  const label=document.getElementById('strength-label');
+  if(!fill)return;
+  let score=0;
+  if(pw.length>=8)score++;if(pw.length>=12)score++;
+  if(/[A-Z]/.test(pw))score++;if(/[0-9]/.test(pw))score++;if(/[^A-Za-z0-9]/.test(pw))score++;
+  const levels=[
+    {w:'0%',c:'',l:''},
+    {w:'20%',c:'#ef4444',l:'Weak'},
+    {w:'40%',c:'#f59e0b',l:'Fair'},
+    {w:'60%',c:'#f59e0b',l:'Good'},
+    {w:'80%',c:'#10b981',l:'Strong'},
+    {w:'100%',c:'#10b981',l:'Very Strong'}
+  ];
+  const lvl=levels[Math.min(score,5)];
+  fill.style.width=lvl.w;fill.style.background=lvl.c;
+  label.textContent=lvl.l?`Strength: ${lvl.l}`:'';label.style.color=lvl.c;
+}
+function signIn(){
+  let ok=true;
+  const email=document.getElementById('si-email').value.trim();
+  const pass=document.getElementById('si-pass').value;
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('si-email-err','Please enter a valid email');ok=false}
+  if(!pass){showErr('si-pass-err','Password is required');ok=false}
+  if(!ok)return;
+  const btn=document.querySelector('#page-signin .btn-primary');
+  btn.innerHTML='<div class="spinner"></div>';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('signin-success').style.display='block';
+    btn.innerHTML='Sign In →';btn.disabled=false;
+    toast('Welcome back!');
+    setTimeout(()=>goto('home'),2000);
+  },1500);
+}
+function signUp(){
+  let ok=true;
+  const fname=document.getElementById('su-fname').value.trim();
+  const lname=document.getElementById('su-lname').value.trim();
+  const email=document.getElementById('su-email').value.trim();
+  const pass=document.getElementById('su-pass').value;
+  const pass2=document.getElementById('su-pass2').value;
+  const terms=document.getElementById('su-terms').checked;
+  if(!fname){showErr('su-fname-err','Required');ok=false}
+  if(!lname){showErr('su-lname-err','Required');ok=false}
+  if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('su-email-err','Enter a valid email');ok=false}
+  if(!pass||pass.length<8){showErr('su-pass-err','Password must be 8+ characters');ok=false}
+  if(pass!==pass2){showErr('su-pass2-err',"Passwords don't match");ok=false}
+  if(!terms){document.getElementById('su-terms-err').style.display='flex';ok=false}
+  if(!ok)return;
+  const btn=document.querySelector('#page-signup .btn-primary');
+  btn.innerHTML='<div class="spinner"></div> Creating...';btn.disabled=true;
+  setTimeout(()=>{
+    document.getElementById('signup-success').style.display='block';
+    btn.innerHTML='Create Free Account 🚀';btn.disabled=false;
+    toast('Account created! Welcome aboard 🎉');
+    setTimeout(()=>goto('home'),2500);
+  },1800);
+}
+function submitContact(){
+  const name=document.getElementById('c-name').value.trim();
+  const email=document.getElementById('c-email').value.trim();
+  const msg=document.getElementById('c-message').value.trim();
+  if(!name||!email||!msg){toast('Please fill all required fields','error');return}
+  const btn=document.querySelector('#page-contact .btn-primary');
+  btn.innerHTML='<div class="spinner"></div> Sending...';btn.disabled=true;
+  setTimeout(()=>{
+    btn.innerHTML='Send Message 📨';btn.disabled=false;
+    toast("Message sent! We'll reply within 24h 📧");
+    document.getElementById('c-name').value='';
+    document.getElementById('c-email').value='';
+    document.getElementById('c-message').value='';
+  },1500);
+}
+
+/* ─── VIDEO MODAL ─────────────────────────────────────── */
+let vmCourse=null,vmIdx=0;
+
+function getVid(){return document.getElementById('vm-video');}
+
+function openVideoModal(courseId,videoIdx){
+  vmCourse=courses.find(c=>c.id===courseId);
+  if(!vmCourse)return;
+  vmIdx=videoIdx;
+  document.getElementById('vm-course-title').textContent=vmCourse.emoji+' '+vmCourse.title;
+  document.getElementById('video-modal').classList.add('open');
+  document.body.style.overflow='hidden';
+  renderVideoModal();
+}
+
+function closeVideoModal(){
+  const vid=getVid();
+  vid.pause();
+  vid.currentTime=0;
+  document.getElementById('video-modal').classList.remove('open');
+  document.body.style.overflow='';
+  setPlayUI(false);
+  document.getElementById('vm-progress').style.width='0%';
+  document.getElementById('vm-time').textContent='0:00 / 0:00';
+  document.getElementById('vm-screen-label').textContent='Click play to start the demo';
+  document.getElementById('vm-screen-bg').style.opacity='1';
+}
+
+function renderVideoModal(){
+  const v=vmCourse.videos[vmIdx];
+  const vid=getVid();
+  vid.pause();
+  /* All modules share intro1.mp4 — rewind for each selection */
+  vid.currentTime=0;
+  setPlayUI(false);
+  document.getElementById('vm-screen-label').textContent=v.name+' · '+v.dur;
+  document.getElementById('vm-time').textContent='0:00 / '+v.dur;
+  document.getElementById('vm-progress').style.width='0%';
+  document.getElementById('vm-screen-bg').style.opacity='1';
+  /* Video list */
+  document.getElementById('vm-video-list').innerHTML=vmCourse.videos.map((vid2,i)=>`
+    <div class="video-item${i===vmIdx?' active':''}" onclick="selectVideo(${i})">
+      <div class="video-item-num">${i+1}</div>
+      <div class="video-item-info">
+        <div class="video-item-name">${vid2.name}</div>
+        <div class="video-item-dur">⏱ ${vid2.dur}</div>
+      </div>
+      <span class="video-item-check">${i<vmIdx?'✅':i===vmIdx?'▶':'○'}</span>
+    </div>`).join('');
+}
+
+function setPlayUI(playing){
+  const icon=playing?'⏸':'▶';
+  document.getElementById('vm-play-btn').textContent=icon;
+  document.getElementById('vm-play-ctrl').textContent=icon;
+}
+
+function toggleVideoPlay(){
+  const vid=getVid();
+  const label=document.getElementById('vm-screen-label');
+  const bg=document.getElementById('vm-screen-bg');
+  if(vid.paused){
+    vid.play().catch(()=>{});
+    bg.style.opacity='0';
+    label.textContent='▶ Now playing: '+vmCourse.videos[vmIdx].name;
+    setPlayUI(true);
+  } else {
+    vid.pause();
+    bg.style.opacity='0';
+    label.textContent='⏸ Paused — '+vmCourse.videos[vmIdx].name;
+    setPlayUI(false);
+  }
+}
+
+function selectVideo(i){
+  vmIdx=i;
+  renderVideoModal();
+}
+
+function prevVideo(){
+  if(vmIdx>0){vmIdx--;renderVideoModal();}
+}
+
+function nextVideo(){
+  if(vmIdx<vmCourse.videos.length-1){vmIdx++;renderVideoModal();}
+}
+
+function seekVideo(e){
+  const vid=getVid();
+  const bar=e.currentTarget;
+  const pct=e.offsetX/bar.offsetWidth;
+  if(vid.duration){vid.currentTime=pct*vid.duration;}
+}
+
+function toggleMute(){
+  const vid=getVid();
+  vid.muted=!vid.muted;
+  document.getElementById('vm-mute-btn').textContent=vid.muted?'🔇':'🔊';
+}
+
+function enterFullscreen(){
+  const vid=getVid();
+  if(vid.requestFullscreen)vid.requestFullscreen();
+  else if(vid.webkitRequestFullscreen)vid.webkitRequestFullscreen();
+}
+
+function formatSecs(s){return Math.floor(s/60)+':'+(s%60<10?'0':'')+s%60;}
+
+/* Hook real video events */
+(function(){
+  function initVideoEvents(){
+    const vid=getVid();
+    if(!vid)return;
+
+    vid.addEventListener('timeupdate',()=>{
+      if(!vid.duration)return;
+      const pct=(vid.currentTime/vid.duration)*100;
+      document.getElementById('vm-progress').style.width=pct+'%';
+      document.getElementById('vm-time').textContent=
+        formatSecs(Math.floor(vid.currentTime))+' / '+formatSecs(Math.floor(vid.duration));
+    });
+
+    vid.addEventListener('ended',()=>{
+      setPlayUI(false);
+      document.getElementById('vm-screen-label').textContent='✅ Completed: '+vmCourse.videos[vmIdx].name;
+      if(vmIdx<(vmCourse?vmCourse.videos.length-1:0)){
+        setTimeout(()=>{vmIdx++;renderVideoModal();toast('Next: '+vmCourse.videos[vmIdx].name);},1200);
+      }
+    });
+
+    vid.addEventListener('waiting',()=>{
+      document.getElementById('vm-screen-label').textContent='⏳ Buffering…';
+    });
+
+    vid.addEventListener('playing',()=>{
+      document.getElementById('vm-screen-label').textContent='▶ Now playing: '+(vmCourse?vmCourse.videos[vmIdx].name:'');
+      document.getElementById('vm-screen-bg').style.opacity='0';
+      setPlayUI(true);
+    });
+
+    vid.addEventListener('pause',()=>{
+      if(!vid.ended) setPlayUI(false);
+    });
+  }
+  /* Run after DOM ready */
+  if(document.readyState==='loading'){
+    document.addEventListener('DOMContentLoaded',initVideoEvents);
+  } else {
+    initVideoEvents();
+  }
+})();
+
+/* Also add smooth bg transition */
+(function(){
+  const style=document.createElement('style');
+  style.textContent='#vm-screen-bg{transition:opacity .4s;}';
+  document.head.appendChild(style);
+})();
+
+/* Close on backdrop click */
+document.getElementById('video-modal').addEventListener('click',function(e){
+  if(e.target===this)closeVideoModal();
+});
+
+/* ─── INIT ────────────────────────────────────────────── */
+goto('home');
+window.addEventListener('resize',()=>{
+  const canvas=document.getElementById('wb');
+  if(canvas&&canvas._init){canvas._init=false;/* allow reinit */}
+});
+</script>
+</body>
+</html>
